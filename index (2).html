@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Vocabulary — Study Set</title>
+<style>
+:root{--navy:#253b78;--blue:#4259c7;--bg:#f6f7fb;--ink:#18213b;--muted:#69738b;--line:#e4e7f0;--white:#fff;--green:#17865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif}header{background:var(--navy);color:white;padding:20px max(20px,calc((100% - 1000px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}header h1{font-size:22px;margin:0}header span{font-size:13px;opacity:.85}.wrap{max-width:1000px;margin:26px auto;padding:0 18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:11px 17px;border-radius:12px;font-weight:bold;cursor:pointer}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px #1c2d5810}.muted{color:var(--muted)}.studybar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}.btn.secondary{background:#eef0fb;color:var(--navy)}.card{max-width:700px;min-height:310px;margin:20px auto;border:1px solid var(--line);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(145deg,#fff,#f8f9ff);cursor:pointer;box-shadow:0 8px 25px #1b2d5b12}.card .word{font-size:34px;font-weight:bold;direction:ltr}.card .meaning{font-size:22px;line-height:1.7}.translationToggle{margin-top:18px;border:0;border-radius:10px;padding:10px 15px;background:#eef0fb;color:var(--navy);font-weight:bold;cursor:pointer}.heTranslation{margin-top:12px;padding:10px 14px;border-radius:10px;background:#eef8f3;color:#176344;font-size:21px}.hint{font-size:13px;color:var(--muted);margin-top:18px}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.progress{height:7px;background:#edf0f7;border-radius:10px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--green);width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.choice{background:white;border:1px solid var(--line);padding:15px;border-radius:12px;text-align:right;cursor:pointer;font-size:16px}.choice:hover{border-color:var(--blue);background:#f7f8ff}.choice.correct{border-color:var(--green);background:#eaf8f1}.choice.wrong{border-color:#c44;background:#fff0f0}.question{font-size:25px;font-weight:bold;text-align:center;margin:24px 0;direction:ltr}.field{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:17px;width:min(100%,420px);direction:ltr}.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.notice{background:#fff8e7;border:1px solid #f0dfa9;padding:13px 15px;border-radius:12px;color:#6e5512;line-height:1.5;margin-bottom:18px}.list{width:100%;border-collapse:collapse;margin-top:15px}.list th,.list td{padding:11px;border-bottom:1px solid var(--line);text-align:right}.list th{color:var(--muted);font-size:13px}.list td.en{direction:ltr;text-align:left}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:600px){header{padding:17px}.wrap{margin:16px auto}.panel{padding:15px}.card{min-height:260px}.card .word{font-size:29px}}
+</style></head>
+<body><header><div><h1>Vocabulary Studio</h1><span>כרטיסיות ותרגול באנגלית</span></div><span>Study • Learn • Match</span></header>
+<div class="wrap">
+<div class="notice"><b>סט מאוחד מארבעת הדפים:</b> כל המילים שניתן היה לפענח מהתמונות הוכנסו לכרטיסיות, להגדרות באנגלית ולתרגומים בעברית. בכמה שורות בתחתית הדף הרביעי הטקסט אינו חד לחלוטין, לכן כדאי לבדוק אותן מול הדף המקורי.</div>
+<div class="tabs"><button class="tab active" data-tab="cards">כרטיסיות</button><button class="tab" data-tab="learn">לומדים</button><button class="tab" data-tab="test">מבחן</button><button class="tab" data-tab="match">התאמה</button><button class="tab" data-tab="write">כתיבה</button><button class="tab" data-tab="all">כל המילים</button></div>
+<section id="cards" class="panel">
+<div class="studybar"><div><b>כרטיסיות</b><div class="muted" id="cardCount">1 מתוך 231</div></div><div><button class="btn secondary" id="shuffle">ערבוב</button></div></div><div class="progress"><div id="bar"></div></div>
+<div class="card" id="flash"><div><div class="word" id="front">similarity</div><div class="meaning hidden" id="back"></div><div class="hint">לחצי על הכרטיסייה כדי להפוך אותה</div></div></div>
+<div class="actions"><button class="btn secondary" id="prev">הקודם</button><button class="btn" id="flip">היפוך כרטיסייה</button><button class="btn secondary" id="next">הבא</button></div></section>
+<section id="learn" class="panel hidden"><h2>לומדים</h2><p class="muted">בחרי את המשמעות הנכונה למילה.</p><div class="question" id="learnQ"></div><div class="grid" id="learnChoices"></div><p id="learnFeedback" aria-live="polite"></p><div class="row"><button class="btn" id="learnNext">השאלה הבאה</button></div></section>
+<section id="test" class="panel hidden"><h2>מבחן</h2><p class="muted">עני על השאלות ובסוף תקבלי ציון.</p><div id="testArea"></div><div class="row"><button class="btn" id="startTest">התחלת מבחן</button></div></section>
+<section id="match" class="panel hidden"><h2>התאמת מילים</h2><p class="muted">בחרי מילה ואז את ההגדרה המתאימה לה.</p><div class="grid" id="matchGrid"></div><p id="matchFeedback" aria-live="polite"></p><button class="btn" id="newMatch">סיבוב חדש</button></section>
+<section id="write" class="panel hidden"><h2>כתיבה</h2><p class="muted">כתבי את ההגדרה באנגלית של המילה.</p><div class="question" id="writeQ"></div><div class="row"><input class="field" id="writeInput" placeholder="Type the English definition"><button class="btn" id="checkWrite">בדיקה</button><button class="btn secondary" id="nextWrite">הבא</button></div><p id="writeFeedback" aria-live="polite"></p></section>
+<section id="all" class="panel hidden"><h2>כל המילים בסט</h2><input id="search" class="field" placeholder="חיפוש מילה..." style="width:100%"><table class="list"><thead><tr><th>מילה</th><th>הגדרה באנגלית</th><th>תרגום לעברית</th></tr></thead><tbody id="wordRows"></tbody></table></section>
+</div><footer>Vocabulary Studio · סט מילים אישי</footer>
+<script>
+const words=[
+{w:'similarity',e:'the state of being similar; likeness',h:'דמיון, זהות'},
+{w:'slow (sb/sth) down / up or slow down/up (sb/sth)',e:'to reduce in speed or activity',h:'להאט'},
+{w:'so-called',e:'wrongly named; alleged',h:'מה שנקרא'},
+{w:'society',e:'an organization or club formed for a particular purpose or activity',h:'חברה'},
+{w:'sooner or later',e:'at some future time; eventually',h:'במוקדם או במאוחר'},
+{w:'spectacular',e:'extremely good, exciting, or surprising',h:'מרהיב, מדהים'},
+{w:'speech',e:'formal talk',h:'נאום'},
+{w:'spoil',e:'to destroy or reduce the pleasure, interest, or beauty of something',h:'לקלקל'},
+{w:'start (sth) off / start off (sth)',e:'to begin to travel or move',h:'לצאת לדרך, להתחיל'},
+{w:'style',e:'individual way, method, etc.; in art, literature, music, etc.',h:'סגנון'},
+{w:'sum up (sth/sb) or sum (sth/sb) up',e:'to state the main points of something in a short and clear form',h:'לסכם'},
+{w:'summary',e:'a short statement that gives the main information',h:'סיכום'},
+{w:'support v.',e:'encourage (e.g., sports fan); look after, especially financially',h:'לתמוך, תמיכה'},
+{w:'survive',e:'to continue to exist',h:'לשרוד'},
+{w:'take into account',e:'to take into consideration',h:'להביא בחשבון'},
+{w:'take part',e:'to participate in something',h:'להשתתף'},
+{w:'take place',e:'to happen',h:'להתרחש'},
+{w:'take the/this opportunity to do sth',e:'to take advantage of a certain situation',h:'לנצל את ההזדמנות'},
+{w:'take sb/sth seriously',e:'to treat something as very important',h:'לקחת ברצינות'},
+{w:'take/accept/claim responsibility for sth',e:'to admit that you were responsible for something',h:'לקבל אחריות'},
+{w:'the headlines',e:'the important points of the main news',h:'כותרות ראשיות'},
+{w:'the heart of something',e:'the most important part of something',h:'לב העניין'},
+{w:'the main thing',e:'the most important factor',h:'הדבר העיקרי'},
+{w:'the reality/realities of sth',e:'the way things actually are',h:'המציאות'},
+{w:'theme',e:'subject',h:'נושא'},
+{w:'to determine',e:'to make a strong decision',h:'לקבוע'},
+{w:'to differ',e:'to disagree',h:'לא להסכים'},
+{w:'to differ',e:'to be not like something or someone else',h:'להיות שונה'},
+{w:'to double, double',e:'to become twice as much or as many; twice the amount',h:'להכפיל'},
+{w:'to emerge',e:'to appear or come out from somewhere',h:'להופיע, לצוץ'},
+{w:'to highlight',e:'emphasize something important',h:'להדגיש'},
+{w:'to keep',e:'to delay',h:'לעכב'},
+{w:'to run',e:'to operate, manage a business',h:'לנהל'},
+{w:'to start with',e:'at the beginning',h:'להתחיל עם'},
+{w:'treasure',e:'a collection of valuable things',h:'אוצר'},
+{w:'try',e:'attempt',h:'ניסיון'},
+{w:'turn',e:'a chance or opportunity to do something',h:'הזדמנות'},
+{w:'uncomfortable',e:'not feeling comfortable and pleasant',h:'לא נוח'},
+{w:'underneath',e:'under or below',h:'מתחת'},
+{w:'understand',e:'to know feelings; to have sympathy',h:'להבין'},
+{w:'undo',e:'to open or cancel an action',h:'לבטל'},
+{w:'unemployed',e:'not having a job that provides money',h:'מובטל'},
+{w:'unexpected',e:'unforeseen; surprising',h:'בלתי צפוי'},
+{w:'up-to-date',e:'reflecting the latest information or changes',h:'עדכני'},
+{w:'urgent',e:'a situation requiring immediate action or attention',h:'דחוף'},
+{w:'use up sth or use sth up',e:'to finish a supply of something',h:'לגמור, לכלות'},
+{w:'virtual reality',e:'a computer simulation of a real or imaginary world or scenario',h:'מציאות מדומה'},
+{w:'waste',e:'to use too much; a bad use of something useful',h:'לבזבז, בזבוז'},
+{w:'wealth',e:'a large amount of money and other valuable possessions',h:'עושר'},
+{w:'welcome',e:'to be pleased about and encourage or support something',h:'לקבל בברכה'},
+{w:'wherever',e:'in any or every place',h:'לא משנה איפה'},
+{w:'(all) on your own',e:'alone, without any help',h:'לבד, בלי עזרה'},
+{w:'(at) any minute now',e:'very soon',h:'בכל רגע'},
+{w:'absorb',e:'to take in, soak up',h:'לספוג'},
+{w:'access',e:'to approach or enter (a place)',h:'לגשת'},
+{w:'access',e:'the ability, right, or permission to approach, enter, speak with, or use',h:'גישה, זכות גישה'},
+{w:'accessible',e:'easy to approach, reach, enter, speak with, or use',h:'נגיש'},
+{w:'ambition',e:'a strong desire to achieve',h:'שאיפה'},
+{w:'neither ... nor',e:'to say that two or more things are not true',h:'לא זה ולא זה'},
+{w:'nightmare',e:'a frightening or unpleasant dream or experience',h:'סיוט'},
+{w:'nonsense',e:'a stupid idea',h:'שטויות'},
+{w:'not until',e:'not before a particular time or event',h:'רק כאשר, לא לפני'},
+{w:'occupation',e:'a job or profession',h:'עיסוק, מקצוע'},
+{w:'occupied',e:'being used by someone or busy',h:'תפוס'},
+{w:'occupy',e:'fill or use a place or period of time',h:'לתפוס מקום'},
+{w:'oil',e:'fuel',h:'דלק'},
+{w:'on the whole',e:'in general',h:'באופן כללי'},
+{w:'open',e:'start officially',h:'לפתוח, להיפתח'},
+{w:'operate',e:'to conduct a surgery',h:'לנתח'},
+{w:'organ',e:'a part of your body that performs a specific function',h:'איבר'},
+{w:'organization',e:'the way that parts are arranged',h:'סידור'},
+{w:'outstanding',e:'exceptionally good',h:'יוצא מן הכלל'},
+{w:'part-time',e:'a period of time that is less than full time',h:'חלקי, זמני'},
+{w:'patient',e:'able to stay calm and not get upset',h:'סבלני'},
+{w:'peculiar',e:'strange or odd; unusual',h:'מוזר'},
+{w:'place',e:'a position in relation to other things or people',h:'מקום'},
+{w:'point',e:'particular time/place',h:'נקודה'},
+{w:'point',e:"to direct someone's attention by extending a finger",h:'להצביע'},
+{w:'position',e:'a place where someone or something is located',h:'מיקום'},
+{w:'potential',e:'having the capacity to become or develop into something in the future',h:'פוטנציאל'},
+{w:'preference',e:'the feeling of liking something or someone more than another person or thing',h:'העדפה'},
+{w:'present',e:'to introduce',h:'להציג'},
+{w:'pressure',e:'a difficult situation that makes you feel worried or unhappy',h:'לחץ'},
+{w:'prime',e:'of first importance; main',h:'ראשי, עיקרי'},
+{w:'principal',e:'main; head of school',h:'מנהל בית ספר'},
+{w:'promote',e:'to advance or raise (someone) to a higher position',h:'לקדם'},
+{w:'put up with sth/sb',e:'to be willing to accept someone or something that is unpleasant',h:'לסבול משהו'},
+{w:'reach',e:'to arrive at',h:'להגיע'},
+{w:'reason',e:'the ability to think and make good decisions',h:'היגיון'},
+{w:'record',e:'to store information',h:'להקליט, לתעד'},
+{w:'reflect',e:'to think deeply or carefully about',h:'להרהר'},
+{w:'register',e:'to enroll in a school or course of study',h:'להירשם'},
+{w:'regret v.',e:'to be very sorry for',h:'להתחרט'},
+{w:'relate',e:'to make or show a connection between',h:'לקשר'},
+{w:'relax',e:'to make less tense',h:'להירגע'},
+{w:'remark n.',e:'comment',h:'הערה'},
+{w:'remark v.',e:'say something as a comment; to mention',h:'להעיר הערה'},
+{w:'remote',e:'far away',h:'מרוחק'},
+{w:'replace',e:'to take the place of',h:'להחליף'},
+{w:'rescue',e:'to save someone from a dangerous or unpleasant situation',h:'להציל'},
+{w:'respect',e:'to admire deeply',h:'לכבד'},
+{w:'retire',e:"to end one's career",h:'לפרוש'},
+{w:'right',e:'morally acceptable',h:'מוסרי, צודק'},
+{w:'role',e:'function, purpose',h:'תפקיד'},
+{w:'room',e:'space',h:'מקום'},
+{w:'rough',e:'not exact; not exactly',h:'בערך, לא מדויק'},
+{w:'rule n.',e:'law, regulation',h:'חוק, כלל'},
+{w:'rule v.',e:'to reign, govern',h:'לשלוט'},
+{w:'rush',e:'to do something or move very quickly',h:'למהר'},
+{w:'satisfy',e:'to meet the expectations, needs, or desires of (someone)',h:'לספק, לרצות'},
+{w:'scale',e:'the size or extent of something',h:'קנה מידה, סולם'},
+{w:'scene',e:'a part of a play or film in which the action stays in one place',h:'סצינה, מערכה'},
+{w:'schedule',e:'a list of planned activities; time-table',h:'לוח זמנים'},
+{w:'service',e:'the action of helping or doing work for someone',h:'שירות'},
+{w:'set',e:'to put (something) in a specified place or position',h:'להציב'},
+{w:'setting',e:'an environment where something is located',h:'תפאורה, רקע'},
+{w:'shortly',e:'in a short time; soon',h:'עוד מעט'},
+{w:'shut (sth) down or shut down (sth)',e:'to switch off; close down',h:'לסגור, להשבית'}
+,
+{w:"view",e:"a scene you can see",h:"מראה, מחזה"},
+{w:"viewer",e:"one who watches",h:"צופה"},
+{w:"visible",e:"can be seen",h:"נראה"},
+{w:"vision",e:"(1) dream, hope, idea; (2) sight",h:"חזון, ראייה"},
+{w:"volume",e:"the amount of space occupied by an object; capacity",h:"נפח, כמות הדבר"},
+{w:"wildlife",e:"wild animals",h:"חיות בר"},
+{w:"within",e:"in a limit of time or distance",h:"בתוך, בטווח"},
+{w:"worthwhile",e:"valuable, worth spending time or money on it",h:"שווה ערך"},
+{w:"above",e:"at a higher level",h:"מעל"},
+{w:"account",e:"a report or description of an event or experience",h:"לנוכח, תיאור"},
+{w:"acquire",e:"to buy or learn",h:"לרכוש"},
+{w:"age",e:"period of history",h:"תקופה"},
+{w:"agriculture",e:"used for farming or relating to farming",h:"חקלאות"},
+{w:"all of a sudden",e:"suddenly",h:"פתאום"},
+{w:"altogether",e:"completely; totally",h:"לגמרי, לחלוטין"},
+{w:"anxious",e:"worried and nervous",h:"חרד"},
+{w:"apparent",e:"clearly visible or understood",h:"ברור"},
+{w:"appropriate",e:"suitable or proper for a particular situation",h:"הולם, מתאים"},
+{w:"at the expense of",e:"in a way that harms (something or someone)",h:"על חשבון מישהו/משהו"},
+{w:"atmosphere",e:"a feeling that a place gives",h:"אווירה"},
+{w:"automatically",e:"in a mechanical manner",h:"באופן אוטומטי"},
+{w:"bad",e:"rotting",h:"רקוב"},
+{w:"be in charge",e:"in control or with overall responsibility",h:"להיות אחראי ל..."},
+{w:"be situated in/on/by, etc.",e:"to be in a certain place or position",h:"להיות ממוקם ב..."},
+{w:"behind",e:"at the back",h:"מאחור"},
+{w:"believe in sth",e:"to have faith or confidence in sth",h:"להאמין ב..."},
+{w:"blame",e:"responsibility for something bad",h:"אשמה"},
+{w:"block",e:"to obstruct, to prevent movement through something",h:"לחסום"},
+{w:"brilliant",e:"very intelligent",h:"מבריק, חכם מאוד"},
+{w:"bring up sb or bring sb up",e:"to raise a child or a subject",h:"להעלות נושא, לגדל"},
+{w:"calculate",e:"to determine by mathematical processes",h:"לחשב"},
+{w:"clothing",e:"things you wear to cover your body",h:"בגדים, לבוש"},
+{w:"competitive",e:"wanting very much to win",h:"תחרותי"},
+{w:"contemporary",e:"occurring in the present",h:"עכשווי"},
+{w:"contest",e:"a competition to do better than other people",h:"תחרות"},
+{w:"continent",e:"one of the seven large land masses on the Earth's surface",h:"יבשת"},
+{w:"copy",e:"an imitation, or reproduction of an original work",h:"עותק"},
+{w:"criterion",e:"a standard by which you judge, decide about, or deal with something",h:"קריטריון"},
+{w:"cut down something or cut sth down",e:"reduce the size, amount, or quantity of something",h:"לקצץ, לצמצם"},
+{w:"decade",e:"a period of ten years",h:"עשור"},
+{w:"declare",e:"to announce something clearly",h:"להכריז"},
+{w:"degree",e:"an academic rank",h:"דרגה, תואר"},
+{w:"deliver",e:"bring and hand over",h:"למסור"},
+{w:"demanding",e:"needing a lot of time, attention, or energy",h:"תובעני"},
+{w:"detect",e:"to discover or investigate",h:"לגלות, להבחין"},
+{w:"disappointed",e:"unhappy because someone or something was not as good as you hoped or expected",h:"מאוכזב"},
+{w:"divide",e:"find how many times (a number) is contained in another (math)",h:"לחלק"},
+{w:"domestic",e:"relating to a person’s own country or home",h:"ביתי, מקומי"},
+{w:"done",e:"complete, finished",h:"גמור, עשוי"},
+{w:"economical",e:"using money, resources, etc., carefully",h:"חסכוני"},
+{w:"editor",e:"a person who edits, or selects and revises, material for publications",h:"עורך"},
+{w:"either way",e:"whichever of two given alternatives is the case",h:"בכל מקרה"},
+{w:"element",e:"a part of something",h:"יסוד, רכיב"},
+{w:"emotion",e:"feeling",h:"רגש"},
+{w:"exception",e:"something or someone that is not included in a group",h:"יוצא דופן"},
+{w:"exchange",e:"to give something and receive something in return",h:"להחליף"},
+{w:"expected",e:"likely to happen",h:"צפוי"},
+{w:"expedition",e:"an organized journey for a particular purpose",h:"משלחת"},
+{w:"expense",e:"the money spent on something",h:"הוצאה, מחיר"},
+{w:"export",e:"products sold to other countries",h:"יצוא"},
+{w:"export v.",e:"to sell products to another country",h:"לייצא"},
+{w:"expression",e:"word or phrase",h:"ביטוי"},
+{w:"extend",e:"make longer or wider",h:"להאריך, להרחיב"},
+{w:"extreme",e:"very large in amount or degree",h:"קיצוני"},
+{w:"farther/further",e:"a greater distance away",h:"רחוק יותר"},
+{w:"fed up",e:"to be very tired of (something)",h:"נמאס לו"},
+{w:"fetch",e:"to go and bring back",h:"להביא, להשיג"},
+{w:"final",e:"happening at the end of an event",h:"סופי"},
+{w:"fit",e:"healthy",h:"בכושר"},
+{w:"generation",e:"all the people in a group or country who are of a similar age",h:"דור"},
+{w:"genuine",e:"real, or true not false or fake",h:"אמיתי"},
+{w:"get rid of sth",e:"to remove something that you do not want any longer",h:"להיפטר מ..."},
+{w:"get sth wrong",e:"to be mistaken, to be incorrect about something",h:"להבין באופן שגוי"},
+{w:"get worse",e:"to deteriorate in quality or condition",h:"להחמיר"},
+{w:"give away sth or give sth away",e:"to make a gift of; donate; to reveal a secret",h:"לתת, למסור, להסגיר"},
+{w:"go out",e:"to leave your house to go to a social event",h:"לצאת, לבלות"},
+{w:"hidden",e:"kept out of sight",h:"חבוי"},
+{w:"historian",e:"someone who writes about or studies history",h:"היסטוריון"},
+{w:"historic",e:"of great importance",h:"בעל חשיבות היסטורית"},
+{w:"identical",e:"exactly the same",h:"זהה"},
+{w:"immigration",e:"the act of someone coming to live in a different country",h:"הגירה"},
+{w:"import v.",e:"to buy or bring in products from another country",h:"לייבא"},
+{w:"impress",e:"to make someone admire or respect you",h:"להרשים"},
+{w:"impression",e:"an idea or opinion of what something or someone is like",h:"רושם"},
+{w:"incredible",e:"impossible to believe",h:"לא יאומן, מדהים"},
+{w:"indoors",e:"into or within a building",h:"בתוך הבית, בפנים"},
+{w:"infection",e:"a condition in which bacteria or viruses that cause disease have entered the body",h:"זיהום"},
+{w:"input",e:"information that is put into a system",h:"קלט"},
+{w:"inside",e:"the inner side or surface of something",h:"פנימה, בפנים"},
+{w:"interaction",e:"communicating with each other",h:"אינטראקציה"},
+{w:"interpret",e:"to translate",h:"לתרגם"},
+{w:"interrupt",e:"to stop a person from speaking",h:"להפריע"},
+{w:"involvement",e:"the act or process of taking part in something",h:"השתתפות"},
+{w:"issue",e:"a subject or problem that people think or talk about",h:"עניין, נושא"},
+{w:"it looks like/as if/as though",e:"to seem or appear similar to something or someone else",h:"נראה ש..."},
+{w:"jam",e:"a long line of vehicles that cannot move forward because there is too much traffic",h:"פקק תנועה"},
+{w:"journalist",e:"a person who writes for newspapers",h:"עיתונאי"},
+{w:"judgment",e:"the ability to come to sensible conclusions",h:"שיפוט"},
+{w:"justice",e:"the condition of being morally correct or fair",h:"צדק"},
+{w:"keen",e:"sharp, highly developed",h:"חד, מפותח"},
+{w:"knowledge",e:"to get new knowledge",h:"ללמוד"},
+{w:"lecture",e:"to give a talk about a particular subject",h:"להרצות"},
+{w:"light",e:"to illuminate, provide with light",h:"להאיר"},
+{w:"living",e:"the money that you earn from your job",h:"מחיה, פרנסה"},
+{w:"reasonable",e:"sensible; fair",h:"הגיוני"},
+{w:"look forward to",e:"to be pleased or excited that it is going to happen",h:"לצפות ל..."},
+{w:"look up to",e:"to admire someone",h:"להעריך, להעריץ"},
+{w:"make up",e:"to invent something, such as an excuse or a story",h:"להמציא"},
+{w:"make up your mind",e:"to decide",h:"להחליט"},
+{w:"mend",e:"to repair; to fix",h:"לתקן"},
+{w:"mixture",e:"any combination or blend of different elements",h:"תערובת"},
+{w:"monthly",e:"once a month; every month",h:"חודשי"},
+{w:"mystery",e:"something that is difficult to understand or to explain",h:"תעלומה"},
+{w:"naturally",e:"in a natural way",h:"באופן טבעי"},
+{w:"nearby",e:"not far away",h:"קרוב"}
+];
+let deck=[...words],idx=0,flipped=false,learnIdx=0,testIdx=0,testScore=0,writeIdx=0,selected=null,matched=new Set();
+const $=id=>document.getElementById(id);function showTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!==id));if(id==='all')renderRows();if(id==='learn')renderLearn();if(id==='match')newMatch();if(id==='write')renderWrite();}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderCard(){
+ let x=deck[idx];
+ $('front').textContent=x.w;
+ $('front').classList.toggle('hidden',flipped);
+ const back=$('back'); back.replaceChildren();
+ if(flipped){
+   const english=document.createElement('div'); english.innerHTML=''; english.textContent=x.e; english.style.fontWeight='bold';
+   const toggle=document.createElement('button'); toggle.className='translationToggle'; toggle.type='button'; toggle.textContent='הצגת התרגום בעברית';
+   const hebrew=document.createElement('div'); hebrew.className='heTranslation hidden'; hebrew.dir='rtl'; hebrew.textContent=x.h;
+   toggle.addEventListener('click',event=>{event.stopPropagation();const show=hebrew.classList.contains('hidden');hebrew.classList.toggle('hidden',!show);toggle.textContent=show?'הסתרת התרגום בעברית':'הצגת התרגום בעברית'});
+   back.append(english,toggle,hebrew);
+ }
+ back.classList.toggle('hidden',!flipped);
+ $('cardCount').textContent=`${idx+1} מתוך ${deck.length}`;
+ $('bar').style.width=((idx+1)/deck.length*100)+'%'
+}
+function flip(){flipped=!flipped;renderCard()}$('flash').onclick=flip;$('flip').onclick=flip;$('next').onclick=()=>{idx=(idx+1)%deck.length;flipped=false;renderCard()};$('prev').onclick=()=>{idx=(idx-1+deck.length)%deck.length;flipped=false;renderCard()};$('shuffle').onclick=()=>{deck.sort(()=>Math.random()-.5);idx=0;flipped=false;renderCard()};
+function sample(except,n=3){return words.filter((_,i)=>i!==except).sort(()=>Math.random()-.5).slice(0,n)}function renderLearn(){let x=words[learnIdx%words.length];$('learnQ').textContent=x.w;let opts=[x,...sample(learnIdx,3)].sort(()=>Math.random()-.5);$('learnChoices').innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o.e;b.onclick=()=>{$('learnFeedback').textContent=o===x?'נכון! כל הכבוד.':'לא בדיוק — נסי שוב או עברי לשאלה הבאה.';b.classList.add(o===x?'correct':'wrong')};$('learnChoices').appendChild(b)});$('learnFeedback').textContent=''}$('learnNext').onclick=()=>{learnIdx++;renderLearn()};
+function startTest(){testIdx=0;testScore=0;renderTest()}function renderTest(){if(testIdx>=10){$('testArea').innerHTML=`<h3>סיימת! הציון שלך: ${testScore}/10</h3>`;return}let ix=Math.floor(Math.random()*words.length),x=words[ix],opts=[x,...sample(ix,3)].sort(()=>Math.random()-.5);$('testArea').innerHTML=`<div class="muted">שאלה ${testIdx+1} מתוך 10</div><div class="question">${x.w}</div><div class="grid" id="testChoices"></div>`;opts.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o.e;b.onclick=()=>{if(o===x)testScore++;testIdx++;renderTest()};$('testChoices').appendChild(b)})}$('startTest').onclick=startTest;
+function newMatch(){selected=null;matched=new Set();let group=[...words].sort(()=>Math.random()-.5).slice(0,Math.min(5,words.length));let opts=[...group].sort(()=>Math.random()-.5);$('matchGrid').innerHTML='';$('matchFeedback').textContent='';group.forEach((x,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=x.w;b.dataset.i=i;b.onclick=()=>{selected=i;$('matchFeedback').textContent='עכשיו בחרי את ההגדרה המתאימה: '+x.w};$('matchGrid').appendChild(b)});opts.forEach(x=>{let b=document.createElement('button');b.className='choice';b.textContent=x.e;b.onclick=()=>{if(selected===null){$('matchFeedback').textContent='קודם בחרי מילה.';return}let chosen=group[selected];if(chosen===x){$('matchFeedback').textContent='התאמה נכונה!';matched.add(selected);[...$('matchGrid').children].forEach(el=>{if(+el.dataset.i===selected)el.classList.add('correct')});b.classList.add('correct');selected=null}else{$('matchFeedback').textContent='לא התאמה — נסי שוב.';b.classList.add('wrong')}};$('matchGrid').appendChild(b)})}$('newMatch').onclick=newMatch;
+function renderWrite(){let x=words[writeIdx%words.length];$('writeQ').textContent=x.w;$('writeInput').value='';$('writeFeedback').textContent=''}$('checkWrite').onclick=()=>{let x=words[writeIdx%words.length],a=$('writeInput').value.trim().toLowerCase().replace(/[.,;:]/g,''),b=x.e.toLowerCase().replace(/[.,;:]/g,'');$('writeFeedback').textContent=a===b?'נכון!':`התשובה בדף: ${x.e}`};$('nextWrite').onclick=()=>{writeIdx++;renderWrite()};
+function renderRows(){let q=$('search').value.toLowerCase();$('wordRows').innerHTML='';words.filter(x=>(x.w+x.e+x.h).toLowerCase().includes(q)).forEach(x=>{let tr=document.createElement('tr');tr.innerHTML=`<td class="en">${x.w}</td><td class="en">${x.e}</td><td>${x.h}</td>`;$('wordRows').appendChild(tr)})}$('search').oninput=renderRows;
+renderCard();renderLearn();renderWrite();renderRows();
+</script></body></html>
